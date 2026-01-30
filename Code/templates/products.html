@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+
+<!--Hero Stuff-->
+<div class="container">
+    <section class="py-5">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title">Solar Panels</h5>
+                        <p class="card-text">
+                            Reduce your bills with high-efficiency solar solutions.
+                        </p>
+                        <img src="static/images/solar.png" alt="Solar Panels" class="img-fluid  w-100 mt-2">
+                        <br>
+                        <a href="/purchase" class="btn btn-primary btn-lg mt-auto">Buy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title">EV Charging</h5>
+                        <p class="card-text">
+                            Home charging systems for electric vehicles.
+                        </p>
+                        <img src="static/images/EVcharger.png" alt="Ev Charger" class="img-fluid w-100  mt-2">
+                        <br>
+                        <a href="/purchase" class="btn btn-primary btn-lg mt-auto">Buy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column text-center">
+                        <h5 class="card-title">Smart Energy System</h5>
+                        <p class="card-text">
+                            Track energy usage and carbon footprint.
+                        </p>
+                        <img src="static/images/smartenergysys.png" alt="Smart energy" class="img-fluid  w-100 mt-2">
+
+                        <br>
+                        <a href="/purchase" class="btn btn-primary btn-lg mt-auto">Buy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Purchase{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2 class="my-4 text-center">Purchase Product</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="post" action="{{ url_for('purchase') }}">
+                <div class="mb-3">
+                    <label for="product" class="form-label">Select Product</label>
+                    <select class="form-select" id="product" name="product" required>
+                        <option value="">-- Select a product --</option>
+                        {% for product in products %}
+                        <option value="{{ product.id }}">{{ product.name }} - £{{ product.price }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="quantity" class="form-label">Quantity</label>
+                    <input type="number" class="form-control" id="quantity" name="quantity" min="1" max="1000" required>
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Shipping Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <h2 class="mb-4">Welcome, {{ username }}!</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'success' if category == 'success' else 'info' }} alert-dismissible fade show"
+                role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <!--Bootstrap template for account dashboard-->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Your Service Bookings</h4>
+                </div>
+                <div class="card-body">
+                    {% if bookings %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Service Type</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Postcode</th>
+                                    <th>Status</th>
+                                    <th>Booked On</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in bookings %}
+                                <tr>
+                                    <td>
+                                        {% if booking.service == 'solar_install' %}
+                                        Solar Panel Installation
+                                        {% elif booking.service == 'ev_charger' %}
+                                        EV Charger Installation
+                                        {% elif booking.service == 'energy_audit' %}
+                                        Energy Audit
+                                        {% else %}
+                                        {{ booking.service }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ booking.date }}</td>
+                                    <td>{{ booking.name }}</td>
+                                    <td>{{ booking.email }}</td>
+                                    <td>{{ booking.postcode }}</td>
+                                    <td><span class="badge bg-success">{{ booking.status }}</span></td>
+                                    <td>{{ booking.booking_date[:10] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">You haven't booked any services yet. <a href="{{ url_for('services') }}">Book
+                            a service now</a></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Your Orders</h4>
+                </div>
+                <div class="card-body">
+                    {% if purchases %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Order Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for purchase in purchases %}
+                                <tr>
+                                    <td>{{ purchase.name }}</td>
+                                    <td>{{ purchase.quantity }}</td>
+                                    <td>£{{ purchase.price }}</td>
+                                    <td><strong>£{{ "%.2f"|format(purchase.total_price) }}</strong></td>
+                                    <td><span class="badge bg-info">{{ purchase.status }}</span></td>
+                                    <td>{{ purchase.purchase_date[:10] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">You haven't placed any orders yet. <a href="{{ url_for('purchase') }}">Shop
+                            now</a></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="{{ url_for('services') }}" class="btn btn-primary me-2">Book a Service</a>
+                <a href="{{ url_for('purchase') }}" class="btn btn-success me-2">Purchase Products</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Energy Tools{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2 class="text-center mb-4">Energy Cost Calculator</h2>
+
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('energytools') }}">
+                <div class="mb-3">
+                    <label class="form-label">Daily Energy Usage (kWh)</label>
+                    <input type="number" step="0.1" class="form-control" name="daily_kwh" min="0.1" max="500"
+                        placeholder="e.g., 10" required>
+                    <small class="form-text text-muted">Enter a value between 0.1 and 500 kWh</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Cost per kWh (£)</label>
+                    <input type="number" step="0.01" class="form-control" name="cost_per_kwh" min="0.01" max="100"
+                        placeholder="e.g., 0.25" required>
+                    <small class="form-text text-muted">Enter a value between £0.01 and £100</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    Calculate
+                </button>
+            </form>
+            {% if monthly_cost %}
+            <div class="alert alert-success mt-4">
+                <p><strong>Monthly Cost:</strong> £{{ monthly_cost }}</p>
+                <p><strong>Yearly Cost:</strong> £{{ yearly_cost }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
